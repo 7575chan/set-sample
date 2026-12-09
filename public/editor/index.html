@@ -35,24 +35,26 @@
            色はここだけで決める
            ========================================================= */
         :root {
-            --bg: #F7F6F3;              /* 画面の地（生成り） */
-            --paper: #FFFFFF;           /* 書く所・入力欄（紙の白） */
-            --soft: #F1F0EC;            /* ボタンにマウスを乗せたときなど */
-            --line: #E6E4DF;            /* 細い区切り線 */
-            --field: #D6D3CC;           /* 入力欄の枠 */
-            --ink: #23262B;             /* 文字（墨） */
-            --muted: #6F737A;           /* 補足の文字 */
-            --faint: #9A9DA3;           /* さらに控えめな文字 */
-            --tool: #565B61;            /* 記号ボタンの文字（ふだんは少し淡く、マウスを乗せると墨色） */
-            --accent: #2C4C5E;          /* ペトロールブルー：保存・選択中など、大事な所だけ */
-            --accent-hover: #223D4C;
-            --accent-tint: #E8EEF1;     /* TRPGの記号のまとまりの地 */
-            --accent-ring: rgba(44, 76, 94, 0.28);
-            --preview-bg: #ECEAE5;      /* プレビューの外側（紙を置く机） */
-            --notice: #FBF3E3;
-            --warn: #9C3A1E;
-            --ok: #2F6B4F;
-            --error: #B3261E;
+            /* 色は「Set」のサイトと同じ 墨・黄・白 と、灰色3段・補足の灰色・赤だけにする（色を増やさない） */
+            --ink: #333333;             /* 墨：文字・保存ボタン・選択中など、大事な所 */
+            --paper: #FFFFFF;           /* 白：書く所・入力欄 */
+            --mark: #FFFF80;            /* 黄：目立たせたい所だけ（お知らせ・体験版の印） */
+            --bg: #F5F5F3;              /* 灰1：画面の地 */
+            --line: #E6E6E3;            /* 灰2：区切り線・マウスを乗せたときの地 */
+            --field: #CCCCC8;           /* 灰3：入力欄の枠 */
+            --muted: #666666;           /* 補足の文字・記号ボタン */
+            --error: #B3261E;           /* 赤：確認してほしい所・エラー */
+            /* 役割の名前（上の色を使い回す） */
+            --soft: var(--line);
+            --faint: var(--muted);
+            --tool: var(--muted);
+            --accent: var(--ink);
+            --accent-hover: var(--ink);
+            --accent-tint: var(--bg);
+            --accent-ring: rgba(51, 51, 51, 0.28);
+            --notice: var(--mark);
+            --warn: var(--error);
+            --ok: var(--muted);
             --sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
             --serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
         }
@@ -122,7 +124,7 @@
 
         .topbar button.primary { margin-left: 6px; padding: 7px 18px; background: var(--accent); color: #fff; font-weight: 700; }
 
-        .topbar button.primary:hover { background: var(--accent-hover); }
+        .topbar button.primary:hover { background: var(--accent-hover); opacity: 0.85; }
 
         /* ===== お知らせ ===== */
         .notice {
@@ -154,7 +156,7 @@
             background: var(--paper);
         }
 
-        .pane-right { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--preview-bg); }
+        .pane-right { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--bg); } /* プレビューの外側は、上下のバーと同じ地の色（色を増やさない） */
 
         /* タブ */
         .tabs { display: flex; gap: 22px; padding: 0 22px; border-bottom: 1px solid var(--line); flex: none; }
@@ -382,7 +384,7 @@
             cursor: pointer;
         }
 
-        .tool-group select:hover { background-color: #E8E6E1; color: var(--ink); }
+        .tool-group select:hover { background-color: var(--line); color: var(--ink); }
 
         .tool-help {
             min-height: 30px;
@@ -474,7 +476,7 @@
             border-radius: 6px;
             overflow: hidden;
             background: #fff;
-            box-shadow: 0 1px 2px rgba(35, 38, 43, 0.06), 0 8px 28px rgba(35, 38, 43, 0.08);
+            box-shadow: 0 1px 2px rgba(51, 51, 51, 0.06), 0 8px 28px rgba(51, 51, 51, 0.08);
             transition: width 0.2s ease;
         }
 
@@ -581,13 +583,13 @@
         .tool:disabled:hover .ico { color: var(--faint); }
 
         /* 使い方（取扱説明書）。エディタの上に重ねて開く */
-        .help { position: fixed; inset: 0; z-index: 100; display: flex; padding: 24px; background: rgba(35, 38, 43, 0.45); }
+        .help { position: fixed; inset: 0; z-index: 100; display: flex; padding: 24px; background: rgba(51, 51, 51, 0.45); }
         .help[hidden] { display: none; }
         .help-panel { display: flex; flex-direction: column; width: min(1000px, 100%); height: 100%; margin: 0 auto; border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
         .help-bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg); flex: none; }
         .help-title { flex: 1; font-weight: 700; }
         .help-bar button { padding: 6px 16px; border: none; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
-        .help-bar button:hover { background: var(--accent-hover); }
+        .help-bar button:hover { background: var(--accent-hover); opacity: 0.85; }
         .help iframe { flex: 1; width: 100%; border: none; }
         @media (max-width: 820px) {
             .help { padding: 0; }
@@ -612,12 +614,12 @@
         .toast.show { opacity: 1; }
 
         /* ===== 体験版 ===== */
-        .demo-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); background: var(--accent-tint); border-radius: 999px; padding: 2px 9px; margin-left: 2px; }
+        .demo-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--ink); background: var(--mark); border-radius: 999px; padding: 2px 9px; margin-left: 2px; }
         .topbar a.demo-link { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 6px; font-size: 13px; color: var(--tool); text-decoration: none; white-space: nowrap; }
         .topbar a.demo-link:hover { background: var(--soft); }
         .topbar a.demo-link.buy { color: var(--accent); font-weight: 700; }
         #btnOpen { display: none; }
-        .demo-dialog { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(35, 38, 43, 0.45); }
+        .demo-dialog { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(51, 51, 51, 0.45); }
         .demo-dialog[hidden] { display: none; }
         .demo-dialog .box { width: min(440px, 100%); background: var(--paper); color: var(--ink); border-radius: 12px; padding: 24px 22px 20px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18); }
         .demo-dialog h2 { margin: 0 0 10px; font-size: 18px; }
@@ -625,18 +627,34 @@
         .demo-dialog .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
         .demo-dialog .actions a, .demo-dialog .actions button { font: inherit; font-size: 14px; border-radius: 8px; padding: 9px 16px; cursor: pointer; text-decoration: none; }
         .demo-dialog .actions a { background: var(--accent); color: #fff; font-weight: 700; }
-        .demo-dialog .actions a:hover { background: var(--accent-hover); }
+        .demo-dialog .actions a:hover { background: var(--accent-hover); opacity: 0.85; }
         .demo-dialog .actions button { background: none; border: 1px solid var(--field); color: var(--tool); }
-        @media (max-width: 820px) { .topbar a.demo-link.sample { display: none; } }
+        /* 切り替えタブ（完成ページ／エディタ）は、エディタでは画面の一番上の段として置く（上のバーに重ねない） */
+        .site-tabs { position: static !important; flex: none; }
     </style>
 </head>
 
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><mask id="m-ico-table" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000"><rect x="5" y="9.2" width="5.6" height="4.2"/><rect x="12.4" y="9.2" width="6.6" height="4.2"/><rect x="5" y="15" width="5.6" height="3.2"/><rect x="12.4" y="15" width="6.6" height="3.2"/></g></mask><mask id="m-ico-dice" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000"><circle cx="8" cy="8" r="1.75"/><circle cx="16" cy="8" r="1.75"/><circle cx="12" cy="12" r="1.75"/><circle cx="8" cy="16" r="1.75"/><circle cx="16" cy="16" r="1.75"/></g></mask><mask id="m-ico-lock" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000"><circle cx="12" cy="15.3" r="1.9"/><rect x="11.15" y="15.5" width="1.7" height="3.6" rx="0.85"/></g></mask><mask id="m-ico-clipboard" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000"><rect x="7" y="9.5" width="10" height="1.7" rx="0.85"/><rect x="7" y="13.2" width="10" height="1.7" rx="0.85"/><rect x="7" y="16.9" width="6" height="1.7" rx="0.85"/><rect x="7.5" y="1.5" width="9" height="5" rx="1.6"/></g></mask><mask id="m-ico-image" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000"><rect x="4.2" y="6.2" width="15.6" height="11.6" rx="0.6"/></g></mask><mask id="m-ico-marker" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><g fill="#000"><polygon points="7.4,10.8 13.2,16.6 12.4,17.4 6.6,11.6"/></g></mask></defs><symbol id="ico-table" viewBox="0 0 24 24"><g fill="currentColor" mask="url(#m-ico-table)"><rect x="3" y="4" width="18" height="16" rx="2"/></g></symbol><symbol id="ico-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8.3" width="11" height="7.4" rx="3.7"/><rect x="11" y="8.3" width="11" height="7.4" rx="3.7"/></g></symbol><symbol id="ico-heading" viewBox="0 0 24 24"><g fill="currentColor"><rect x="4" y="3.5" width="16" height="3.4" rx="0.6"/><rect x="10.3" y="3.5" width="3.4" height="17" rx="0.6"/></g></symbol><symbol id="ico-dice" viewBox="0 0 24 24"><g fill="currentColor" mask="url(#m-ico-dice)"><rect x="3" y="3" width="18" height="18" rx="3.6"/></g></symbol><symbol id="ico-lock" viewBox="0 0 24 24"><g fill="currentColor" mask="url(#m-ico-lock)"><rect x="4" y="10" width="16" height="12" rx="2.2"/><path d="M7 10.5V7a5 5 0 0 1 10 0v3.5h-2.6V7a2.4 2.4 0 0 0-4.8 0v3.5z"/></g></symbol><symbol id="ico-clipboard" viewBox="0 0 24 24"><g fill="currentColor" mask="url(#m-ico-clipboard)"><rect x="4" y="3.5" width="16" height="19" rx="2.2"/></g><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8.6" y="2.6" width="6.8" height="2.8" rx="1"/></g></symbol><symbol id="ico-text" viewBox="0 0 24 24"><g fill="currentColor"><path d="M10.1 3h3.8l6.2 18h-3.5l-1.5-4.4H8.9L7.4 21H3.9zM9.9 13.6h4.2L12 7.1z" fill-rule="evenodd"/></g></symbol><symbol id="ico-book" viewBox="0 0 24 24"><g fill="currentColor"><path d="M2.5 5.2c2.9-1.5 6.1-1.5 8.6 0v15c-2.5-1.4-5.7-1.4-8.6 0z"/><path d="M12.9 5.2c2.5-1.5 5.7-1.5 8.6 0v15c-2.9-1.4-6.1-1.4-8.6 0z"/></g></symbol><symbol id="ico-image" viewBox="0 0 24 24"><g fill="currentColor" mask="url(#m-ico-image)"><rect x="2" y="4" width="20" height="16" rx="2.2"/></g><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="4.2,17.8 9.6,11 13,15 15.6,12.4 19.8,17.8" fill="currentColor" stroke="none"/><circle cx="15.8" cy="9.4" r="1.7" fill="currentColor" stroke="none"/></g></symbol><symbol id="ico-hr" viewBox="0 0 24 24"><g fill="currentColor"><rect x="2" y="11" width="7.2" height="2" rx="1"/><rect x="14.8" y="11" width="7.2" height="2" rx="1"/><polygon points="12,8.2 15.2,12 12,15.8 8.8,12"/></g></symbol><symbol id="ico-list" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><rect x="9" y="4.9" width="12.5" height="2.3" rx="1.15"/><rect x="9" y="10.9" width="12.5" height="2.3" rx="1.15"/><rect x="9" y="16.9" width="12.5" height="2.3" rx="1.15"/></g></symbol><symbol id="ico-quote" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="7" cy="14.5" r="3.6"/><polygon points="3.6,13.6 7.6,4.8 10,5.9 6.9,13.4"/><circle cx="16.4" cy="14.5" r="3.6"/><polygon points="13,13.6 17,4.8 19.4,5.9 16.3,13.4"/></g></symbol><symbol id="ico-swap" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="6.7" width="12.5" height="2.6" rx="1.3"/><polygon points="14.5,3.2 21,8 14.5,12.8"/><rect x="8.5" y="14.7" width="12.5" height="2.6" rx="1.3"/><polygon points="9.5,11.2 3,16 9.5,20.8"/></g></symbol><symbol id="ico-bold" viewBox="0 0 24 24"><g fill="currentColor"><path d="M6 3h7.2c3.3 0 5.4 1.7 5.4 4.4 0 1.7-.9 3-2.4 3.6 2 .5 3.3 2 3.3 4.1 0 3-2.3 4.9-6 4.9H6zm3.4 3v4.3h3.4c1.6 0 2.5-.8 2.5-2.2S14.4 6 12.8 6zm0 7.2V18h3.9c1.8 0 2.8-.9 2.8-2.4s-1-2.4-2.8-2.4z" fill-rule="evenodd"/></g></symbol><symbol id="ico-marker" viewBox="0 0 24 24"><g fill="currentColor" mask="url(#m-ico-marker)"><polygon points="14.6,2.6 21.4,9.4 13.2,17.6 6.4,10.8"/><polygon points="5.6,11.8 12.2,18.4 9.6,21 3,21 3,18.4"/></g></symbol><symbol id="ico-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g></symbol><symbol id="ico-redo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></g></symbol></svg>
+    <!-- ===== サンプルサイトの切り替えタブ（完成ページ／エディタ）。サンプルページと体験版の両方に、同じものを入れる ===== -->
+    <style>
+        :root { --site-tabs-h: 44px; }
+        .site-tabs { position: fixed; top: 0; left: 0; right: 0; height: var(--site-tabs-h); z-index: 1100; display: flex; align-items: flex-end; gap: 4px; padding: 0 12px; background: #333333; box-sizing: border-box; font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; }
+        .site-tabs a { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: 8px 8px 0 0; color: #ffffff; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; white-space: nowrap; }
+        .site-tabs a:hover { background: rgba(255, 255, 255, 0.12); }
+        .site-tabs a[aria-current="page"] { background: #ffff80; color: #333333; }
+        .site-tabs a:focus-visible { outline: 2px solid #ffff80; outline-offset: -2px; }
+        .site-tabs .badge { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #ffff80; color: #333333; }
+        .site-tabs a[aria-current="page"] .badge { background: #333333; color: #ffff80; }
+        @media (max-width: 420px) { .site-tabs { padding: 0 6px; } .site-tabs a { padding: 0 11px; font-size: 13px; } }
+    </style>
+    <nav class="site-tabs" aria-label="サンプルの切り替え">
+        <a href="/">完成ページを見る</a>
+        <a href="/editor/" aria-current="page">エディタで試す<span class="badge">体験版</span></a>
+    </nav>
     <div class="topbar">
         <div class="brand"><span class="logo">Set</span><span class="sub">エディタ</span><span class="demo-tag">体験版</span></div>
         <div class="file-name" id="fileName">新しいシナリオ</div>
-        <a class="demo-link sample" href="/">サンプルを見る</a>
         <a class="demo-link buy" href="https://set-sample.pages.dev/buy" target="_blank" rel="noopener">BOOTHで購入</a>
         <button type="button" id="btnHelp" title="取扱説明書を開きます" aria-label="使い方"><svg class="ico" aria-hidden="true"><use href="#ico-book"/></svg><span class="long">使い方</span></button>
         <button type="button" id="btnNew"><span class="long">新しく作る</span><span class="short">新規</span></button>
@@ -1414,7 +1432,7 @@
                 b.style.background = hex;
                 b.title = name;
                 b.setAttribute('aria-label', kind + '：' + name);
-                b.style.setProperty('--check', luminance(hex) > 0.4 ? '#23262B' : '#fff');
+                b.style.setProperty('--check', luminance(hex) > 0.4 ? '#333333' : '#fff');
                 b.addEventListener('click', () => onPick(hex, 'swatch'));
                 box.appendChild(b);
             });
@@ -2510,7 +2528,7 @@
 
         // ===== 体験版 =====
         const DEMO_STATE = {"title": "シナリオは書くより配布ファイルの準備が大変！", "author": "ジルコニア賛美", "version": "ver1.0", "updateDate": "2026/10/18", "uiBaseColor": "#ffff80", "uiTextColor": "#333333", "catchCopy": "難しいことは分からないけど、\n楽にきれいなシナリオを作りたい！", "subCatchCopy": "これは、TRPGシナリオテンプレート「Set」のエディタ体験版です。", "trailerImg": "../trailer.png", "disclaimer": "このシナリオは「Set」の表示見本として作った架空のシナリオです。実際に遊ぶことは想定していません。", "history": [{"date": "2026/10/18", "version": "ver1.0", "detail": "サンプルとして公開"}], "credits": [{"name": "テンプレートの販売", "label": "「Set」の商品ページ (BOOTH)", "url": "https://set-sample.pages.dev/buy"}], "body": "## このページについて\nこれは、TRPGシナリオテンプレート「Set」に付いている**Setエディタの体験版**です。\n左の「本文」を書き換えると、右のプレビューがすぐに変わります。\n\n- 見出しや判定の枠は、上のボタンで記号を入れられます。記号の一覧は「使い方」で見られます\n- ご自分の原稿を貼って試せます（「新しく作る」を押すと、白紙から始められます）\n- 体験版では保存できません。配布用のファイルを作るには、「Set」をお求めください\n\n「Set」は[BOOTH](https://set-sample.pages.dev/buy)で販売しています（リンクを押すと、BOOTHの「Set」の商品ページが開きます）。\n\n## 目次\n[#MAIN_TOC]\n\n## 1. 概要\n形式：2PL（{HOクリエイター：HOクリエイター}／{HOプレイヤー：HOプレイヤー}）\n時間目安：1時間程度\n傾向：シナリオ制作あるある、ほのぼの\n推奨：シナリオを書いたことがある、または書いてみたい人\n\n### あらすじ\nシナリオは書き終えた。あとは公開するだけ……のはずだった。\n改行は崩れ、目次はなく、PLに送る秘匿は手作業でコピーするしかない。\n締め切りは今夜。二人は、原稿を「読める形」にできるだろうか。\n\n## 2. 導入\n### HOクリエイター\n【HOクリエイター 秘匿：あなたは、今夜中にシナリオを公開すると約束した。\n{HOプレイヤー：HOプレイヤー}に、完成版を見せたい。\n\n原稿は、もう書き終えている。】\n\n### HOプレイヤー\n【HOプレイヤー 秘匿：あなたは、{HOクリエイター：HOクリエイター}のシナリオで遊ぶ日を楽しみにしている。\nただ、送られてきた原稿は、スマホではとても読みにくかった。】\n\n### 導入描写\n{HOクリエイター：HOクリエイター}が目を覚ますと、書きかけの原稿に囲まれた作業部屋にいた。\nモニターには、改行の崩れたシナリオが映っている。\n隣では{HOプレイヤー：HOプレイヤー}が、スマホの画面を拡大したり縮小したりしている。\n\n［KP：二人が合流したら、探索に進む。どの場所から調べてもかまわない。］\n\n## 3. 作業部屋の探索\n### 机\n🎲〈観察〉\n\n成功：\n机の端に付箋が一枚。「HTMLで配布したい」と、{HOプレイヤー：HOプレイヤー}の字で書かれている。\n\n失敗：\n積み上がった資料が、今にも崩れそうだ。\n\n🎲🎲〈知識〉\n成功：\n記号を付けて貼るだけで、原稿が整う方法を思い出す。🎲🎲\n\n🎲\n\n### 本棚\n本棚の一番上に、古いメモが挟まっている。\n\n> 締め切り前の自分へ\n> 原稿を書き終えたら、それで終わりだと思っていないか。\n> 読む人が迷わない形にするまでが、シナリオだ。\n\n### モニター\nモニターには、公開までに残った作業が並んでいる。\n\n1. 見出しを付けて、目次を作る\n2. 判定の場面を、枠で囲む\n3. PLに送る文章を、コピーしやすくする\n4. スマホでも読めるか確かめる\n\n［KP：三つの場所をすべて調べたら、[[4. 締め切り]]に進む。］\n\n## 4. 締め切り\n時計の針は、23時を回った。\n{HOクリエイター：HOクリエイター}は、原稿に記号を付けていく。\n\n🎲〈集中〉\n\n成功：\nすべての記号を付け終える。ブラウザで開くと、原稿がきれいに並んでいた。\n\n失敗：\n最後の一行で手が止まる。それでも、締め切りには間に合いそうだ。\n\n🎲\n\n【描写：画面の中で、崩れていた原稿が、読みやすいページに変わっていく。\n見出しが並び、判定は枠に収まり、秘匿はボタン一つでコピーできる。】\n\n## 5. エンディング\n### エンド1：公開できた\n{HOプレイヤー：HOプレイヤー}のスマホに、完成したシナリオが届く。\n「読みやすい」と、短い返事が来た。\n\n### エンド2：また明日\n締め切りには間に合わなかった。\nけれど、原稿はもう半分まで整っている。明日には、きっと届けられる。\n\n---\n\n## 後書き\n最後まで読んでいただき、ありがとうございます。\nこのページと同じ形のシナリオを、テキストの原稿から作れます。\nくわしくは[BOOTHの商品ページ](https://set-sample.pages.dev/buy)をご覧ください（リンクを押すと、BOOTHの「Set」の商品ページが開きます）。\n\n### 更新履歴\n[#UPDATE_HISTORY]\n"};
-        const DEMO_BANNER = "\u003cscript>document.addEventListener('DOMContentLoaded', function () {\n    var bar = document.createElement('div');\n    bar.setAttribute('role', 'note');\n    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:5px 12px;background:#23262B;color:#fff;font:12px/1.5 sans-serif;letter-spacing:0.04em;';\n    bar.innerHTML = '\u003cspan>Setエディタ体験版のプレビューです（保存はできません）\u003c/span>\u003ca href=\"https://set-sample.pages.dev/buy\" style=\"color:#ffff80;font-weight:700;\">BOOTHで「Set」を見る →\u003c/a>';\n    document.body.appendChild(bar);\n    document.body.style.paddingBottom = '34px';\n    var top = document.getElementById('page-top-btn');\n    if (top) top.style.bottom = '48px';\n});\u003c/script>";
+        const DEMO_BANNER = "\u003cscript>document.addEventListener('DOMContentLoaded', function () {\n    var bar = document.createElement('div');\n    bar.setAttribute('role', 'note');\n    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:5px 12px;background:#333333;color:#fff;font:12px/1.5 sans-serif;letter-spacing:0.04em;';\n    bar.innerHTML = '\u003cspan>Setエディタ体験版のプレビューです（保存はできません）\u003c/span>\u003ca href=\"https://set-sample.pages.dev/buy\" style=\"color:#ffff80;font-weight:700;\">BOOTHで「Set」を見る →\u003c/a>';\n    document.body.appendChild(bar);\n    document.body.style.paddingBottom = '34px';\n    var top = document.getElementById('page-top-btn');\n    if (top) top.style.bottom = '48px';\n});\u003c/script>";
         function demoState() { return Object.assign(blankState(), JSON.parse(JSON.stringify(DEMO_STATE))); }
         function openDemoDialog() {
             const d = $('demoDialog');
