@@ -1,11 +1,12 @@
 # Cloudflare Pages のレスポンスヘッダー（サンプルページを守るための設定）
 # - Content-Security-Policy：読み込んでよい場所を、このサイトと Google Fonts に限る。
 #   ページの中に書いたスクリプトとスタイルを使うので 'unsafe-inline' は外せない
+#   Cloudflare Web Analytics（アクセス数の計測）のため、static.cloudflareinsights.com の読み込みと cloudflareinsights.com への送信を許可する
 # - frame-ancestors / X-Frame-Options：ほかのサイトに埋め込まれないようにする（クリックジャッキング対策）
 # - Permissions-Policy：使わないカメラ・マイク・位置情報を止める
 # - Strict-Transport-Security：このサイトにはいつも HTTPS でつなぐよう、ブラウザに伝える（pages.dev は共用なので includeSubDomains は付けない）
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
