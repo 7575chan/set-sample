@@ -51,6 +51,22 @@
 </head>
 
 <body>
+    <!-- ===== サンプルサイトの切り替えタブ（紙面／エディタ）。サンプルページと体験版の両方に、同じものを入れる ===== -->
+    <style>
+        :root { --site-tabs-h: 44px; }
+        .site-tabs { position: fixed; top: 0; left: 0; right: 0; height: var(--site-tabs-h); z-index: 1100; display: flex; align-items: flex-end; gap: 4px; padding: 0 12px; background: #333333; box-sizing: border-box; font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; }
+        .site-tabs a { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border-radius: 8px 8px 0 0; color: #ffffff; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; white-space: nowrap; }
+        .site-tabs a:hover { background: rgba(255, 255, 255, 0.12); }
+        .site-tabs a[aria-current="page"] { background: #ffff80; color: #333333; }
+        .site-tabs a:focus-visible { outline: 2px solid #ffff80; outline-offset: -2px; }
+        .site-tabs .badge { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #ffff80; color: #333333; }
+        .site-tabs a[aria-current="page"] .badge { background: #333333; color: #ffff80; }
+        @media (max-width: 420px) { .site-tabs { padding: 0 6px; } .site-tabs a { padding: 0 11px; font-size: 13px; } }
+    </style>
+    <nav class="site-tabs" aria-label="サンプルの切り替え">
+        <a href="/" aria-current="page">紙面を見る</a>
+        <a href="/editor/">エディタで試す<span class="badge">体験版</span></a>
+    </nav>
     <script>
         // 【設定】シナリオの基本情報
         // ----------------------------------------------------
@@ -1340,7 +1356,7 @@
 
                 // しおりは「直前の見出し」と「次の見出しまでの進み具合（0〜1）」で保存する。
                 // 文字サイズ・フォント・画面幅が変わっても、同じ場所に戻れるようにするため。
-                const BOOKMARK_OFFSET = 85; // 固定ヘッダーの高さ（見出しのscroll-margin-topと同じ）
+                const BOOKMARK_OFFSET = 129; // 切り替えタブ（44px）＋固定ヘッダーの高さ（見出しのscroll-margin-topと同じ）
                 function getBookmarkHeadings() {
                     return Array.from(document.querySelectorAll('main h1, main h2, main h3, main h4, main h5'));
                 }
@@ -1639,6 +1655,16 @@
             setTimeout(() => { btn.textContent = oldText; btn.style.background = "var(--bg)"; btn.style.color = "var(--accent)"; }, 1500);
         }
     </script>
+    <style>
+        /* 切り替えタブのぶん、（ページのスタイルより後に置いて上書きする）固定しているヘッダー・メニュー・設定パネル・本文を下げる */
+        header { top: var(--site-tabs-h); }
+        #settings-panel { top: calc(var(--site-tabs-h) + 65px); }
+        #side-nav { top: var(--site-tabs-h); height: calc(100% - var(--site-tabs-h)); }
+        main { padding-top: calc(var(--site-tabs-h) + 100px); }
+        h1, h2, h3, h4, h5, span.custom-anchor { scroll-margin-top: calc(var(--site-tabs-h) + 85px); }
+        @media (max-width: 600px) { main { padding-top: calc(var(--site-tabs-h) + 80px); } }
+        @media print { .site-tabs { display: none; } main { padding-top: 0; } }
+    </style>
 </body>
 
 </html>
