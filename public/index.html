@@ -31,7 +31,7 @@
     <title>シナリオは書くより配布ファイルの準備が大変！｜ジルコニア賛美</title>
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&display=swap"
         rel="stylesheet">
 
     <style>
@@ -832,6 +832,18 @@
             line-height: 1.8;
         }
 
+        /* ルビの読みは、なぞってコピーしても入れない */
+        rt {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* 明朝体は横の線が細く、画面によっては欠けて見えるので、少しだけ太くする */
+        body.font-mincho main,
+        .quote-box {
+            font-weight: 500;
+        }
+
         .quote-box {
             background: rgba(128, 128, 128, 0.08);
             border-left: 4px solid var(--accent);
@@ -1612,8 +1624,29 @@
         }
         function loadFontStyle() { const saved = safeGet('zirconia_font_style'); setFontStyle(saved || 'gothic'); }
 
+        // 本文をなぞってコピーしたとき、ルビの読み（《》の中）を入れない
+        function textWithoutRuby(node) {
+            const box = document.createElement('div');
+            box.appendChild(node);
+            box.querySelectorAll('rt, rp').forEach(r => r.remove());
+            box.style.cssText = 'position:absolute; left:-9999px; white-space:pre-wrap;';
+            document.body.appendChild(box);
+            const text = box.innerText;
+            box.remove();
+            return text;
+        }
+        document.addEventListener('copy', function (e) {
+            const sel = window.getSelection();
+            if (!sel || sel.rangeCount === 0 || sel.isCollapsed || !e.clipboardData) return;
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < sel.rangeCount; i++) frag.appendChild(sel.getRangeAt(i).cloneContents());
+            if (!frag.querySelector('rt')) return;
+            e.clipboardData.setData('text/plain', textWithoutRuby(frag));
+            e.preventDefault();
+        });
+
         function copySnippet(btn) {
-            const textToCopy = btn.closest(".copy-box").querySelector(".copy-content").innerText.trim();
+            const textToCopy = textWithoutRuby(btn.closest(".copy-box").querySelector(".copy-content").cloneNode(true)).trim();
             if (navigator.clipboard && window.isSecureContext) {
                 navigator.clipboard.writeText(textToCopy).then(() => { showCopySuccess(btn); }).catch(() => { fallbackCopy(textToCopy, btn); });
             } else { fallbackCopy(textToCopy, btn); }
